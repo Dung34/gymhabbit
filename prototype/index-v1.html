@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GymHabbit bản mẫu</title>
+<meta name="claude:search" content="Bản mẫu bấm thử của app ghi buổi tập gym trên điện thoại, theo lịch Push Pull Legs Upper Lower. Mức tạ giữ từ lần trước, chạm số rep để lưu set. Nền xanh, thanh đòn có năm bánh tạ là năm buổi trong tuần. Còn gọi là workout tracker, nhật ký tập tạ, gym log prototype.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1420);--ink:light-dark(#131a26,#eef2f9);--dim:light-dark(#545e70,#a5b0c4);--line:light-dark(#d5dae3,#2c3547);--soft:light-dark(#eef2f9,#1b2333);--band:light-dark(#1746a2,#153c88);--act:light-dark(#1746a2,#a9c5ff);--onact:light-dark(#fff,#0f1a33);--hot:#ffd21f;--num:"Barlow Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.w{max-width:560px;margin:auto;padding-inline:16px}
+header{background:var(--band);color:#fff;padding-block:18px 20px}
+h1,h2,h3{font-family:var(--num);font-weight:700;line-height:1.05;margin:0}
+h1{font-size:44px}header p{margin:4px 0 0;color:#dbe6ff}
+.bar{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:18px;padding-inline:14px}
+.bar::before{content:"";position:absolute;inset:50% 0 auto;height:10px;margin-top:-5px;border-radius:5px;background:linear-gradient(#e6ebf3,#98a4b8)}
+.plate{position:relative;height:92px;border-radius:10px;background:#0d2f74;color:#fff;border:2px solid #7ea2e6;font:700 19px/1.1 var(--num)}
+.plate small{display:block;font:500 13px Barlow,sans-serif;margin-top:4px}
+.plate.done{background:#fff;color:#12377f;border-color:#fff}
+.plate[aria-pressed=true]{background:var(--hot);color:#1b1600;border-color:var(--hot)}
+.ex{border-bottom:1px solid var(--line)}
+.row{width:100%;min-height:64px;padding:12px 0;display:flex;align-items:center;gap:12px;text-align:left}
+.row b{display:block;font-weight:600;font-size:17px;line-height:1.25}.row span{flex:1}.row i{font-style:normal;color:var(--dim);font-size:15px}
+.kg{font:700 24px/1 var(--num);white-space:nowrap}
+.tick{width:28px;height:28px;border-radius:50%;background:var(--act);color:var(--onact);display:grid;place-items:center;flex:none!important}
+.tick svg{width:16px}
+.open{padding:18px 0 22px}
+.open h2{font-size:30px}
+.top{display:flex;gap:12px;justify-content:space-between;align-items:start}
+.top a{flex:none}.top a,.link{color:var(--act);font-weight:600;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.var{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.var button{min-height:44px;padding:0 14px;border-radius:8px;background:var(--soft);font-weight:500}
+.var [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wt{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:center;margin:16px 0 4px}
+.wt>button{height:64px;border-radius:10px;background:var(--soft);font:700 34px/1 var(--num)}
+.wt label{display:flex;align-items:baseline;justify-content:center;gap:6px;font:600 22px/1 var(--num);color:var(--dim)}
+.wt input{text-align:center;border:0;border-bottom:2px dashed var(--line);border-radius:0;background:none;color:var(--ink);font:700 64px/1 var(--num);padding:0}
+.wt input::placeholder{color:var(--line)}
+.note{margin:0;text-align:center;color:var(--dim);font-size:15px}
+.sets{display:flex;gap:8px;margin:16px 0 12px}
+.sets>*{flex:1;min-height:52px;border-radius:8px;border:2px solid var(--line);display:grid;place-content:center;text-align:center;font-weight:600;font-size:15px;line-height:1.2}
+.sets .now{border-color:var(--act);color:var(--act)}.sets .ok{background:var(--soft);border-color:var(--soft)}.sets .ok.now{border-color:var(--act)}
+.same{width:100%;min-height:68px;border-radius:12px;background:var(--act);color:var(--onact);font:700 25px/1.1 var(--num)}
+.or{margin:14px 0 8px;font-weight:500}
+.reps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.reps.c{grid-template-columns:repeat(4,minmax(0,1fr))}
+.reps button{height:56px;border-radius:10px;background:var(--soft);font:700 25px/1 var(--num)}.reps .more{font:600 15px Barlow,sans-serif}
+.reps .last{box-shadow:inset 0 0 0 2px var(--act)}
+.past{margin:16px 0 0;color:var(--dim);font-size:15px}
+.fin{margin:22px 0;padding:18px;border-radius:12px;background:var(--hot);color:#1b1600}.fin h2{font-size:32px}.fin p{margin:6px 0 0}
+.ghost{width:100%;min-height:52px;border:2px solid var(--line);border-radius:10px;font-weight:600;margin-top:20px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .w{display:grid;grid-template-columns:1fr 1fr}
+nav button{height:58px;font-weight:600;color:var(--dim);border-top:4px solid transparent}nav [aria-current=page]{color:var(--act);border-color:var(--act)}
+#toast{position:fixed;inset:auto 0 72px;pointer-events:none}
+#toast div{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 16px;min-height:52px;font-weight:500}
+#toast button{min-height:44px;font-weight:600;text-decoration:underline}
+.log{padding:16px 0;border-bottom:1px solid var(--line)}.log summary{cursor:pointer;min-height:44px;font-weight:600;font-size:17px}
+.log ul{list-style:none;margin:8px 0 0;padding:0}.log li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.log li b{font-weight:600;text-align:right}
+.cols{display:flex;align-items:end;gap:8px;height:120px;margin-top:12px}.cols div{flex:1;max-width:72px;text-align:center;font-size:14px}.cols u{display:block;background:var(--act);border-radius:4px 4px 0 0;margin-top:4px}
+.foot{color:var(--dim);font-size:14px;margin-top:28px}
+</style></head><body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<nav aria-label="Chính"><div class="w"><button data-a="tab" data-v="train">Tập</button><button data-a="tab" data-v="log">Nhật ký</button></div></nav>
+<script>{
+const V=(n,id,kg,o={})=>({n,id,kg,...o});
+// slot: tên, biến thể, video, kiểu
+const S={
+flat:[V('Wide grip flat press','1miy_PpR_6uCvLKEY0sXkN2r_7qCe8R9Y',60)],
+shoulder:[V('Shoulder press (tay cầm dọc)','1UZvsZHgk_Crv8aXQY0OuWsnLHfJIa3Vq',35)],
+incline:[V('Incline press','1IG1eZIG8hwTf0Wd12KOA3Lg_eeUmFopm',45)],
+pullover:[V('Dumbbell pullover','1ru0T18XJ_LuBYFGHrWapLCxT6f8XVAiR',22.5)],
+lateral:[V('Hip cable lateral raise','17LfDvsQ1ojPRp9bY6zOb8j7dYchNsmOR',7.5)],
+pushdown:[V('Straight bar pushdown','1nLIV_uh3_3NRHABpxXYeX9o3IERdSZmw',30)],
+wide:[V('Wide grip pulldown','15YjKCY4-MLBZNyeWy-ddUc6EXz3VQ0Wy',55),V('Pull up','15YjKCY4-MLBZNyeWy-ddUc6EXz3VQ0Wy',null,{bw:1})],
+close:[V('Close grip pulldown','1oti3gJL6ZL0BI3-CrpakrROLxwf2aiQN',52.5),V('Iliac pulldown','1oti3gJL6ZL0BI3-CrpakrROLxwf2aiQN',null),V('Chin up','1oti3gJL6ZL0BI3-CrpakrROLxwf2aiQN',null,{bw:1})],
+row:[V('Wide grip row','1uHrFKCA8sA77eIAUtgbkrAbKmwl_35qE',50)],
+shrug:[V('Kelso shrug','1zofZRmQDxBgmCCvg7CK8Hpz5WXFKIm1F',40)],
+biceps:[V('Biceps incline supinated curl','1tHMu6ItaZxdwb5Jyijm8bNhTc6acFe3l',10)],
+pronated:[V('Pronated curl','1Pt7dBqR6H9cPhbFddyXFCiOIq5BgGg3o',20)],
+add:[V('Hip adduction','13nKHlX-2zPACnEzaLfwKL84DO-GWLTH3',50)],
+abd:[V('Hip abduction','1q9lOpfcTvxlRpZmsE0mPVFtCTfKzSwMJ',50)],
+calf:[V('Calves raises','',80)],
+abs:[V('Abs crunches','1Sw85O91IKZLfvBEPmWVVcv31_PDgprSt',35)],
+ext:[V('Leg extension','1U1ZC0mxWEUsztQiEH6RFwPVcuIjzUPx1',50)],
+curl:[V('Leg curl','1GUxKQWRevxe83xrr62PBb4Mo77jxb4Q1',40)],
+press:[V('Leg press','1wlCAFc9UFDqbHZEcMpnIrlS1Y0zsZMS7',140),V('Smith squat','1sLFO3T3brka8jBclvg1SDpLn9v5kez-f',null)],
+hinge:[V('RDL','1CGwuJ_QlIdR2kQcut9IJNpLluZoUVQwa',70),V('SLDL','1CGwuJ_QlIdR2kQcut9IJNpLluZoUVQwa',null),V('45 hip extension','1CGwuJ_QlIdR2kQcut9IJNpLluZoUVQwa',null)]};
+const ISO=new Set(['lateral','pushdown','biceps','pronated']);
+const p=s=>s.split(' ').map(x=>{const[k,n]=x.split(':');return{k,n:+n}});
+const LEG=p('add:1 abd:1 calf:2 abs:2 ext:2 curl:2 press:2 hinge:2');
+const P={push:p('flat:2 shoulder:2 incline:2 pullover:2 lateral:2 pushdown:2'),pull:p('wide:2 close:2 row:2 shrug:2 biceps:2 pronated:2'),legs:LEG,upper:p('flat:2 shoulder:2 incline:1 pullover:1 wide:2 close:1 row:1 shrug:2 lateral:2 pushdown:2 biceps:1 pronated:1'),lower:LEG};
+const T=[['push','Push','Thứ 2',0],['pull','Pull','Thứ 3',1],['legs','Legs','Thứ 4',2],['upper','Upper','Thứ 6',4],['lower','Lower','Thứ 7',5]];
+const name=t=>T.find(x=>x[0]===t)[1];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const wd=()=>(new Date().getDay()+6)%7, monday=()=>{const d=add(new Date(),-wd());d.setHours(12,0,0,0);return d};
+const f=n=>String(n).replace('.',','), dm=s=>s.slice(8)+'/'+s.slice(5,7);
+const KEY='gymhabbit-proto-1';
+const seed=()=>{const o={ses:{},draft:{},pick:{}},m=monday();
+ for(let w=-3;w<=0;w++)T.forEach(([t,,,d],ti)=>{if(w===0&&d>=wd())return;const mon=add(m,7*w),e={};
+  P[t].forEach(({k,n},i)=>{const v=S[k][0],hi=ISO.has(k)?12:10,up=(w+3)*2+(ti>2?1:0);
+   e[k]={v:0,s:Array.from({length:n},(_,j)=>({w:v.kg-(w<-1&&i%2===0&&v.kg>20?2.5:0),r:Math.max(6,Math.min(hi,hi-3+(up+i)%3-j))}))}});
+  o.ses[iso(mon)+t]={t,d:iso(add(mon,d)),e,end:true}});return o};
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!D?.ses)D=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
+const wk=()=>iso(monday()), cur=(t=ui.t)=>D.ses[wk()+t];
+const count=(s,t)=>P[t].reduce((a,x)=>a+(s?.e[x.k]?.s.filter(Boolean).length||0),0), total=t=>P[t].reduce((a,x)=>a+x.n,0);
+const fin=t=>{const s=cur(t);return !!s&&(s.end||count(s,t)===total(t))};
+const due=T.find(x=>x[3]===wd());
+const next=T.find(x=>x[3]>=wd()&&!fin2(x[0]))||T.find(x=>!fin2(x[0]))||T[0];
+function fin2(t){const s=D.ses[iso(monday())+t];return !!s&&(s.end||count(s,t)===total(t))}
+const ui={tab:'train',t:(due||next)[0],open:null,edit:null,more:false,log:'ses',undo:null};
+const vi=k=>cur()?.e[k]?.s.some(Boolean)?cur().e[k].v:(D.pick[k]??0);
+const past=(k,v,me=wk()+ui.t)=>Object.entries(D.ses).filter(([id,s])=>id!==me&&s.e[k]?.v===v&&s.e[k].s.some(Boolean)&&(!D.ses[me]||s.d<=D.ses[me].d)).sort((a,b)=>b[1].d.localeCompare(a[1].d)).map(x=>({d:x[1].d,t:x[1].t,s:x[1].e[k].s.filter(Boolean)}));
+const sets=k=>cur()?.e[k]?.s||[];
+const idx=x=>{if(ui.edit!=null)return ui.edit;for(let i=0;i<x.n;i++)if(!sets(x.k)[i])return i;return x.n-1};
+const dk=k=>wk()+ui.t+k+vi(k);
+const kg=(x,i=idx(x))=>{const s=sets(x.k)[i];if(s)return s.w;if(dk(x.k)in D.draft)return D.draft[dk(x.k)];
+ const l=past(x.k,vi(x.k))[0]?.s;if(l)return(l[i]||l.at(-1)).w;const prev=sets(x.k).filter(Boolean).at(-1);return prev?prev.w:S[x.k][vi(x.k)].bw?0:null};
+const wide=s=>Math.max(1.2,s.length*.46+.2)+'em';
+const isDone=x=>sets(x.k).filter(Boolean).length>=x.n;
+const first=()=>P[ui.t].find(x=>!isDone(x))?.k||null;
+const fmt=a=>{const g=[];a.forEach(s=>{const l=g.at(-1);l&&l.w===s.w?l.r.push(s.r):g.push({w:s.w,r:[s.r]})});return g.map(q=>f(q.w)+' kg × '+q.r.join(', ')).join(' · ')};
+const tick='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M3 8.5l3.4 3.4L13 4.8"/></svg>';
+const card=x=>{const v=S[x.k][vi(x.k)],dn=isDone(x),s=sets(x.k);
+ if(ui.open!==x.k){const l=past(x.k,vi(x.k))[0],a=s.filter(Boolean),w=kg(x);
+  return`<section class="ex"><button class="row" id="r-${x.k}" data-a="open" data-v="${x.k}" aria-expanded="false"><span><b>${v.n}</b><i>${a.length?`${dn?'':a.length+'/'+x.n+' set · '}${fmt(a)}`:`${x.n} set${l?' · lần trước '+l.s.map(q=>q.r).join(', ')+' rep':''}`}</i></span>${dn?`<span class="tick" role="img" aria-label="Đã xong">${tick}</span>`:`<span class="kg" style="flex:none">${w==null?'':f(w)+' kg'}</span>`}</button></section>`}
+ const i=idx(x),c=ISO.has(x.k),hi=c?12:10,h=past(x.k,vi(x.k)),l=h[0]?.s,lr=l?(l[i]||l.at(-1)):null,w=kg(x),ed=!!s[i];
+ const nums=ui.more?Array.from({length:20},(_,j)=>j+1):Array.from({length:hi-5},(_,j)=>j+6);
+ return`<section class="ex open" id="o-${x.k}"><div class="top"><h2>${v.n}</h2>${v.id?`<a href="https://drive.google.com/file/d/${v.id}/view" target="_blank" rel="noopener">Xem video</a>`:''}</div>
+ ${S[x.k].length>1&&!s.some(Boolean)?`<div class="var" role="group" aria-label="Chọn bài">${S[x.k].map((q,j)=>`<button id="v-${x.k}${j}" data-a="var" data-v="${j}" aria-pressed="${j===vi(x.k)}">${q.n}</button>`).join('')}</div>`:''}
+ <div class="wt"><button id="dec" data-a="step" data-v="-2.5" aria-label="Giảm 2,5 kg">−</button><label><input id="kg" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="Mức tạ" placeholder="?" style="width:${wide(w==null?'':f(w))}" value="${w==null?'':f(w)}">kg</label><button id="inc" data-a="step" data-v="2.5" aria-label="Tăng 2,5 kg">+</button></div>
+ <p class="note" id="note">${note(x)}</p>
+ <div class="sets">${Array.from({length:x.n},(_,j)=>s[j]?`<button id="s${j}" class="ok ${j===i&&ed?'now':''}" data-a="edit" data-v="${j}" aria-label="Sửa set ${j+1}">${f(s[j].w)} kg × ${s[j].r}</button>`:`<div class="${j===i?'now':''}">Set ${j+1}</div>`).join('')}</div>
+ ${lr&&!ed?`<button class="same" id="same" data-a="rep" data-v="${lr.r}">Xong ${lr.r} rep, như lần trước</button><p class="or">Hoặc chạm số rep vừa tập</p>`:`<p class="or">${ed?`Sửa set ${i+1}: chạm số rep đúng`:'Tập xong, chạm số rep'}</p>`}
+ <div class="reps ${c&&!ui.more?'c':''}">${nums.map(n=>`<button id="n${n}" class="${(ed?s[i].r:lr?.r)===n?'last':''}" data-a="rep" data-v="${n}" aria-label="${n} rep">${n}</button>`).join('')}<button id="more" class="more" data-a="more">${ui.more?'Gọn':'Khác'}</button></div>
+ ${ed?`<button class="link" id="del" data-a="del">Xoá set ${i+1}</button>`:''}
+ ${h.length?`<p class="past">${h.slice(0,3).map(q=>`${dm(q.d)} ${name(q.t)}: ${fmt(q.s)}`).join('<br>')}</p>`:''}</section>`};
+const note=x=>{const i=idx(x),w=kg(x),l=past(x.k,vi(x.k))[0]?.s,q=l&&(l[i]||l.at(-1)),bw=S[x.k][vi(x.k)].bw?'Tạ đeo thêm. ':'';
+ return bw+(w==null?'Lần đầu tập bài này, nhập mức tạ một lần thôi':!q?'':w===q.w?'Giữ như lần trước':`Lần trước ${f(q.w)} kg`)};
+const train=()=>{const t=ui.t,s=cur(),n=count(s,t),tt=total(t),dn=fin(t),info=T.find(x=>x[0]===t),wkn=T.filter(x=>fin(x[0])).length;
+ const sub=!due&&!n?`Hôm nay là ngày nghỉ. Buổi tới: ${info[1]}, ${info[2].toLowerCase()}`:dn?`Đã xong. Tuần này ${wkn}/5 buổi`:n?`${n}/${tt} set`:`${info[2]}${due?.[0]===t?', hôm nay':''} · ${P[t].length} bài, ${tt} set`;
+ let up=[];if(dn)P[t].forEach(x=>{const a=sets(x.k).filter(Boolean),l=past(x.k,vi(x.k))[0]?.s;if(a.length&&l){const m=q=>Math.max(...q.map(z=>z.w));if(m(a)>m(l))up.push(S[x.k][vi(x.k)].n)}});
+ return`<header><div class="w"><h1>${info[1]}</h1><p>${sub}</p><div class="bar" role="group" aria-label="Buổi tập trong tuần">${T.map(x=>`<button class="plate ${fin(x[0])?'done':''}" id="p-${x[0]}" data-a="ses" data-v="${x[0]}" aria-pressed="${x[0]===t}">${x[1]}<small>${fin(x[0])?'✓ xong':'T'+(x[3]+2)}</small></button>`).join('')}</div></div></header>
+ <main class="w">${dn?`<div class="fin"><h2>Xong buổi ${info[1]}</h2><p>${n}/${tt} set.${up.length?' Nặng hơn lần trước: '+up.join(', ')+'.':''}</p></div>`:''}${P[t].map(card).join('')}
+ ${n&&n<tt?`<button class="ghost" id="end" data-a="end">${s.end?'Tập tiếp buổi này':'Kết thúc sớm'}</button>`:''}
+ <p class="foot">Bản mẫu với số liệu giả. Chưa dùng để ghi buổi tập thật. <button class="link" id="reset" data-a="reset">Đặt lại từ đầu</button></p></main>`};
+const log=()=>{const all=Object.values(D.ses).filter(s=>count(s,s.t)).sort((a,b)=>b.d.localeCompare(a.d));
+ const by=ui.log==='ses'?all.map((s,i)=>`<details class="log" ${i?'':'open'}><summary>${name(s.t)}, ${dm(s.d)} · ${count(s,s.t)} set</summary><ul>${P[s.t].filter(x=>s.e[x.k]?.s.some(Boolean)).map(x=>`<li><span>${S[x.k][s.e[x.k].v].n}</span><b>${fmt(s.e[x.k].s.filter(Boolean))}</b></li>`).join('')}</ul></details>`).join('')
+ :Object.keys(S).flatMap(k=>S[k].map((v,j)=>{const h=past(k,j,'').slice(0,6).reverse();if(!h.length)return'';const m=h.map(q=>Math.max(...q.s.map(z=>z.w))),mx=Math.max(...m,1);
+  return`<section class="log"><h3 style="font-size:22px">${v.n}</h3><div class="cols">${h.map((q,i)=>`<div><b>${f(m[i])}</b><u style="height:${Math.max(3,m[i]/mx*66)}px"></u>${dm(q.d)}</div>`).join('')}</div></section>`})).join('');
+ return`<header><div class="w"><h1>Nhật ký</h1><p>Tuần này ${T.filter(x=>fin(x[0])).length}/5 buổi</p></div></header><main class="w"><div class="var" role="group" aria-label="Cách xem">${[['ses','Theo buổi'],['ex','Theo bài (kg)']].map(([v,n])=>`<button id="l-${v}" data-a="log" data-v="${v}" aria-pressed="${ui.log===v}">${n}</button>`).join('')}</div>${by||'<p>Chưa có buổi tập nào.</p>'}</main>`};
+const $=i=>document.getElementById(i);
+const draw=()=>{const id=document.activeElement?.id;$('app').innerHTML=ui.tab==='train'?train():log();document.querySelectorAll('nav button').forEach(b=>b.dataset.v===ui.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(id&&id!=='kg')$(id)?.focus({preventScroll:true})};
+let tm;const toast=(m,u)=>{ui.undo=u||null;$('toast').innerHTML=`<div class="w" style="width:calc(100% - 32px)">${m}${u?'<button id="undo" data-a="undo">Hoàn tác</button>':''}</div>`;clearTimeout(tm);tm=setTimeout(()=>{$('toast').innerHTML=''},6000)};
+const slot=()=>P[ui.t].find(x=>x.k===ui.open);
+const setKg=n=>{const x=slot(),i=idx(x),s=sets(x.k)[i];if(s)s.w=n;else D.draft[dk(x.k)]=n;save()};
+const parse=s=>{s=s.trim().replace(',','.');return /^\d{1,3}(\.\d{1,2})?$/.test(s)?+s:null};
+const go=k=>{const e=$('o-'+k);if(e)e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const A={
+ tab(v){ui.tab=v;scrollTo(0,0)},log(v){ui.log=v},
+ ses(v){ui.t=v;ui.edit=null;ui.more=false;ui.open=fin(v)?null:first()},
+ open(v){ui.open=v;ui.edit=isDone(P[ui.t].find(x=>x.k===v))?0:null;ui.more=false},
+ var(v){D.pick[ui.open]=+v;save()},
+ step(v){const x=slot();setKg(Math.max(0,Math.round(((kg(x)??0)+ +v)*100)/100))},
+ more(){ui.more=!ui.more},
+ edit(v){ui.edit=ui.edit===+v&&!isDone(slot())?null:+v},
+ rep(v){const x=slot(),i=idx(x),w=kg(x);if(w==null){toast('Nhập mức tạ trước nhé');$('kg').focus();return false}
+  const b=JSON.stringify(D),bo=ui.open,key=wk()+ui.t,was=isDone(x);D.ses[key]??={t:ui.t,d:iso(new Date()),e:{},end:false};
+  const e=D.ses[key].e[x.k]??={v:vi(x.k),s:[]};D.ses[key].e[x.k].s[i]={w,r:+v};for(let j=0;j<x.n;j++)e.s[j]??=null;
+  ui.edit=null;ui.more=false;save();
+  if(isDone(x)){const a=P[ui.t],p0=a.indexOf(x);ui.open=was?null:(a.slice(p0+1).find(q=>!isDone(q))||a.find(q=>!isDone(q)))?.k||null}
+  toast(`Đã lưu ${f(w)} kg × ${v}`,()=>{D=JSON.parse(b);ui.open=bo;ui.edit=null;save()});
+  const o=ui.open;requestAnimationFrame(()=>o?o!==bo&&go(o):!was&&fin(ui.t)&&scrollTo({top:0}))},
+ del(){const x=slot(),b=JSON.stringify(D),i=idx(x);sets(x.k)[i]=null;cur().end=false;ui.edit=null;save();toast('Đã xoá set '+(i+1),()=>{D=JSON.parse(b);save()})},
+ end(){cur().end=!cur().end;ui.open=cur().end?null:first();save();scrollTo(0,0)},
+ undo(){ui.undo?.();ui.undo=null;$('toast').innerHTML=''},
+ reset(){const b=JSON.stringify(D);D=seed();ui.t=(due||next)[0];ui.edit=null;ui.open=first();save();toast('Đã đặt lại số liệu mẫu',()=>{D=JSON.parse(b);save()});scrollTo(0,0)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(A[b.dataset.a](b.dataset.v)!==false)draw()});
+document.addEventListener('input',e=>{if(e.target.id!=='kg')return;e.target.style.width=wide(e.target.value);const n=parse(e.target.value);if(n!=null){setKg(n);$('note').textContent=note(slot())}});
+document.addEventListener('focusin',e=>{if(e.target.id==='kg')e.target.select()});
+document.addEventListener('focusout',e=>{if(e.target.id==='kg'&&slot()){const w=kg(slot());e.target.value=w==null?'':f(w)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='kg')e.target.blur()});
+ui.open=fin(ui.t)?null:first();draw();
+}</script></body></html>

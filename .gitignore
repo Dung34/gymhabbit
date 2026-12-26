@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+test-results
+playwright-report
+
+# Chỉ giữ trên máy, không đưa lên repo công khai
+Lich_tap.pdf
+.claude
+skills-lock.json
+.env*
+*.log
