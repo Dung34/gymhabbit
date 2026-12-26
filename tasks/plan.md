@@ -24,5 +24,5 @@ Nền tảng (1–3) → Ghi buổi tập (4–5) → Nhật ký và sao lưu (6
 | File sao lưu hỏng ghi đè dữ liệu | Cao | Kiểm tra toàn bộ file trước, ghi trong một giao dịch |
 
 ## Cần người dùng
-- Chọn nơi deploy (cần HTTPS để cài lên iPhone).
+- Đã chốt nơi deploy: GitHub Pages.
 - Thử trên iPhone thật qua ít nhất một buổi tập.

@@ -19,5 +19,5 @@
 
 ## Hoàn tất
 - [x] Toàn bộ test, lint, typecheck, build đạt
-- [ ] Deploy (chờ người dùng chọn nơi)
+- [x] Deploy: GitHub Pages, https://dung34.github.io/gymhabbit/
 - [ ] Thử trên iPhone thật

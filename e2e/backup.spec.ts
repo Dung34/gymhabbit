@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { backupFile, lastWeekPush, openAt, restore } from './helpers';
 
-test('xuất file rồi nhập vào máy trống cho lại dữ liệu cũ', async ({ page, browser }) => {
+test('xuất file rồi nhập vào máy trống cho lại dữ liệu cũ', async ({ page, browser, baseURL }) => {
   await page.addInitScript(() => { Object.defineProperty(navigator, 'canShare', { value: undefined }); });
   await openAt(page, '2026-12-28');
   await restore(page, lastWeekPush());
@@ -12,7 +12,7 @@ test('xuất file rồi nhập vào máy trống cho lại dữ liệu cũ', asy
   const content = await readFile(await download.path(), 'utf8');
   await expect(page.locator('.backup')).toContainText('Lần gần nhất: 28/12');
 
-  const other = await (await browser.newContext({ baseURL: 'http://localhost:4173' })).newPage();
+  const other = await (await browser.newContext({ baseURL })).newPage();
   await openAt(other, '2026-12-28');
   await restore(other, content);
   await expect(other.locator('.set').first()).toContainText('59 kg × 9');

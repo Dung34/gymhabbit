@@ -1,6 +1,6 @@
 # Spec: GymHabbit — V1
 
-Trạng thái: **đã duyệt 2026-12-26, đã code, chờ deploy và thử trên iPhone thật** · Ngày: 2026-12-26 · Bản mẫu: `prototype/index.html` · Nguồn lịch tập: `Lich_tap.pdf`, mục 5.2
+Trạng thái: **đã duyệt 2026-12-26, đã code, đã deploy lên GitHub Pages, chờ thử trên iPhone thật** · Ngày: 2026-12-26 · Bản mẫu: `prototype/index.html` · Nguồn lịch tập: `Lich_tap.pdf`, mục 5.2
 
 ## 1. Mục tiêu
 
@@ -321,4 +321,6 @@ export function prefillSet(previous: SetLog[], setIndex: number): SetValue | nul
 | Gợi ý tăng tạ | Để sau, ưu tiên ghi tạ/rep |
 | Riêng tư của lịch và link video | Chỉ dùng cá nhân, không cần xử lý thêm |
 
-**Còn chờ:** chọn nơi deploy và thử trên iPhone thật.
+**Đã deploy:** https://dung34.github.io/gymhabbit/ (GitHub Pages).
+
+**Còn chờ:** thử trên iPhone thật.

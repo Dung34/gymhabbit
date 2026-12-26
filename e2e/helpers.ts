@@ -24,7 +24,7 @@ export const lastWeekPush = () => backupFile([{
 
 export async function openAt(page: Page, date: string) {
   await page.clock.setSystemTime(new Date(`${date}T18:00:00`));
-  await page.goto('/');
+  await page.goto('./');
   await page.locator('h1').waitFor();
 }
 
