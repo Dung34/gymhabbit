@@ -146,6 +146,15 @@ dialog p { color: var(--dim); }
 .field input { flex: 1; padding: 4px 0; border: 0; outline: 0; border-radius: 0; background: none; font-size: 58px; }
 .field span { font-size: 26px; }
 
+/* Khung cao hơn hẳn 16:9: ở màn hẹp Drive xếp nút thành nhiều hàng, khung thấp sẽ cắt mất nút phát. */
+.video { padding: 16px 0 12px; overflow: hidden; }
+.video h2 { padding: 0 20px 12px; font-size: 20px; font-weight: 750; }
+.player { display: grid; place-items: center; overflow: hidden; height: min(120vw, 470px, 100dvh - 190px - var(--safe-top) - var(--safe-bottom)); background: #000; }
+/* Thu nhỏ 80% để hàng nút của Drive vừa bề ngang iPhone. */
+.player iframe { place-self: start; width: 125%; height: 125%; border: 0; transform: scale(.8); transform-origin: 0 0; }
+.video-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px 20px 0; }
+.video-actions .primary { width: auto; min-height: 52px; padding: 0 28px; }
+
 /* Gồm cả iPhone 852–874 px, vì tai thỏ và thanh home chiếm khoảng 93 px. */
 @media (max-height: 880px) {
   .head { padding-top: 8px; }

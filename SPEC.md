@@ -153,7 +153,7 @@ Trích từ link trong PDF. Địa chỉ đầy đủ: `https://drive.google.com
 - R2.7 Pull up, Chin up: số tạ là tạ đeo thêm, mặc định 0. 45 hip extension cũng vậy.
 - R2.8 Lưu ngay sau mỗi lần chạm. Tắt app rồi mở lại vẫn đúng chỗ đang tập.
 - R2.9 Đủ set thì buổi tự xong. "Kết thúc sớm" dùng khi giảm set hoặc giảm bài, vẫn tính là đã tập; mở lại được.
-- R2.10 Có link video cho từng bài; bài không có link thì ẩn.
+- R2.10 Xem video của từng bài ngay trong app (trình phát Google Drive); đóng lại vẫn ở bài đang tập. Có nút mở bằng Google Drive để dự phòng. Mất mạng thì báo rõ. Bài không có video thì ẩn nút.
 - R2.11 **Không** ghi RIR, không ghi thời gian nghỉ, không có đồng hồ.
 - R2.12 App không tự đổi và không khuyên mức tạ. Người tập tự quyết theo sức khoẻ; app chỉ hiện 3 lần gần nhất để tham khảo.
 

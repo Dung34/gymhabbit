@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { MuscleCrop } from '../../components/BodyMap';
 import { Icon } from '../../components/Icon';
 import { getExercise, MUSCLE_NAMES } from '../../data/exercises';
@@ -6,6 +7,7 @@ import { shortDate } from '../../domain/calendar';
 import type { PlanSlot, SetLog, Snapshot } from '../../domain/types';
 import { formatKg, formatNumber } from '../../domain/units';
 import { formatSets, historyOf, prefillSet } from '../../domain/workout';
+import { VideoSheet } from './VideoSheet';
 
 interface Props {
   snapshot: Snapshot;
@@ -32,6 +34,7 @@ function weightHint(weight: number | null, previous: Props['previous'], bodyweig
 }
 
 export function ExerciseCard({ snapshot, session, slot, exerciseId, sets, index, weight, previous, onStep, onAskWeight, onVariant, onEdit }: Props) {
+  const [watching, setWatching] = useState(false);
   const exercise = getExercise(exerciseId);
   const history = historyOf(snapshot, exerciseId, session).slice(0, 3);
   return (
@@ -42,7 +45,7 @@ export function ExerciseCard({ snapshot, session, slot, exerciseId, sets, index,
             <h2>{exercise.name}</h2>
             <p>{exercise.muscles.map((m) => MUSCLE_NAMES[m]).join(', ')} · {slot.repMin}–{slot.repMax} rep</p>
             {exercise.videoId && (
-              <a className="link" href={`https://drive.google.com/file/d/${exercise.videoId}/view`} target="_blank" rel="noopener noreferrer"><Icon name="play" />Xem video</a>
+              <button className="link" onClick={() => setWatching(true)}><Icon name="play" />Xem video</button>
             )}
           </div>
           <MuscleCrop muscles={exercise.muscles} />
@@ -88,6 +91,7 @@ export function ExerciseCard({ snapshot, session, slot, exerciseId, sets, index,
           ))}
         </section>
       )}
+      {watching && exercise.videoId && <VideoSheet title={exercise.name} videoId={exercise.videoId} onClose={() => setWatching(false)} />}
     </>
   );
 }
